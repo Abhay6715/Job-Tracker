@@ -1,40 +1,65 @@
-# Job tracker
+# Job Tracker
 
-Track job applications. React + Django REST Framework + SQL.
+A web application to track and manage job applications. Built using **React, Django REST Framework, and PostgreSQL**.
 
-## Run it
-Backend (terminal 1):
+## Run Locally
 
-    cd backend
-    python -m venv venv
-    source venv/bin/activate      # Windows: venv\Scripts\activate
-    pip install -r requirements.txt
-    python manage.py migrate
-    python manage.py runserver
+### Backend (Terminal 1)
 
-Frontend (terminal 2):
+```powershell
+cd backend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
 
-    cd frontend
-    npm install
-    npm run dev
+### Frontend (Terminal 2)
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
 Open http://localhost:5173
 
 ## Features
-Accounts with token login, applications, interview rounds, status filter,
-and a raw SQL summary.
 
-Run tests with `python manage.py test tracker`.
+- User accounts with token authentication
+- Job application tracking
+- Company management
+- Interview round tracking
+- Application status filtering
+- Raw SQL summary
 
-## Tables
-User 1-many Application, Company 1-many Application, Application 1-many InterviewRound.
+## Run Tests
 
-## Deploy
-1. Push to GitHub.
-2. Database: create a PostgreSQL database (Render or Neon).
-3. Backend (Render web service, root `backend`):
-   - Build: `pip install -r requirements.txt && python manage.py migrate`
-   - Start: `gunicorn config.wsgi`
-   - Variables: `DATABASE_URL`, `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS` (backend domain), `FRONTEND_URL` (frontend URL, no trailing slash)
-4. Frontend (Vercel or Netlify, root `frontend`): set `VITE_API_URL` to the backend URL, no trailing slash.
+```powershell
+python manage.py test tracker
+```
 
+## Database Structure
+
+- User → Applications (one-to-many)
+- Company → Applications (one-to-many)
+- Application → Interview Rounds (one-to-many)
+
+## Deployment
+
+1. Push the project to GitHub.
+2. Create a PostgreSQL database using Render or Neon.
+3. Deploy the backend on Render:
+   - Root directory: `backend`
+   - Build command: `pip install -r requirements.txt && python manage.py migrate`
+   - Start command: `gunicorn config.wsgi`
+   - Environment variables:
+     - `DATABASE_URL`
+     - `SECRET_KEY`
+     - `DEBUG=False`
+     - `ALLOWED_HOSTS` (backend domain)
+     - `FRONTEND_URL` (frontend URL, without trailing slash)
+4. Deploy the frontend on Vercel or Netlify:
+   - Root directory: `frontend`
+   - Environment variable: `VITE_API_URL` (backend URL, without trailing slash)
