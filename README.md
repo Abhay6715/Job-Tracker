@@ -22,9 +22,8 @@ Open http://localhost:5173
 
 ## Features
 Accounts with token login, applications, interview rounds, status filter,
-raw SQL summary, and an LLM job description reader (structured JSON output).
+and a raw SQL summary.
 
-The reader needs `ANTHROPIC_API_KEY` set for the backend (paid API).
 Run tests with `python manage.py test tracker`.
 
 ## Tables
@@ -36,6 +35,6 @@ User 1-many Application, Company 1-many Application, Application 1-many Intervie
 3. Backend (Render web service, root `backend`):
    - Build: `pip install -r requirements.txt && python manage.py migrate`
    - Start: `gunicorn config.wsgi`
-   - Variables: `DATABASE_URL`, `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS` (backend domain), `FRONTEND_URL` (frontend URL, no trailing slash), `ANTHROPIC_API_KEY`
+   - Variables: `DATABASE_URL`, `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS` (backend domain), `FRONTEND_URL` (frontend URL, no trailing slash)
 4. Frontend (Vercel or Netlify, root `frontend`): set `VITE_API_URL` to the backend URL, no trailing slash.
 

@@ -5,4 +5,3 @@ dj-database-url
 gunicorn
 whitenoise
 psycopg[binary]
-anthropic

@@ -11,6 +11,5 @@ urlpatterns = [
     path("api/register/", views.register),
     path("api/login/", obtain_auth_token),
     path("api/stats/", views.stats),
-    path("api/extract/", views.extract),
     path("api/", include(router.urls)),
 ]

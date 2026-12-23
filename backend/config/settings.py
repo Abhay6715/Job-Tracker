@@ -34,6 +34,4 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.TokenAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
-    # Limits how often one user can call the paid AI endpoint
-    "DEFAULT_THROTTLE_RATES": {"user": "10/hour"},
 }

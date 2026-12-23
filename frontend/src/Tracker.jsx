@@ -8,9 +8,6 @@ export default function Tracker() {
   const [stats, setStats] = useState([]);
   const [filter, setFilter] = useState("All");
   const [form, setForm] = useState({ company: "", role: "" });
-  const [jd, setJd] = useState("");
-  const [info, setInfo] = useState(null);
-  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
   async function load() {
@@ -46,27 +43,11 @@ export default function Tracker() {
     });
   };
 
-  async function read() {
-    setBusy(true);
-    await run(async () => {
-      const result = await request("extract/", "POST", { text: jd });
-      setInfo(result);
-      setForm({ company: result.company, role: result.role });
-    });
-    setBusy(false);
-  }
 
   return (
     <main>
       <h1>Job tracker</h1>
       <button onClick={() => { localStorage.removeItem("token"); location.reload(); }}>Log out</button>
-
-      <h2>Read a job description</h2>
-      <textarea rows="4" value={jd} aria-label="job description" onChange={(e) => setJd(e.target.value)} />
-      <button onClick={read} disabled={busy}>{busy ? "Reading…" : "Fill details"}</button>
-      {info && (
-        <p>Skills: {info.skills.join(", ")}<br />Eligibility: {info.eligibility}<br />Deadline: {info.deadline}</p>
-      )}
 
       <h2>Applications</h2>
       <form onSubmit={add}>
